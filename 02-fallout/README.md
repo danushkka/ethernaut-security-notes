@@ -62,7 +62,11 @@ await contract.owner();
 ```
 The owner was my address.
 
-**Challenge solved.**
+### **Challenge solved.**
 
 ## 4. Prevent.
-The preventive measure here is obvious: use `constructor()` (and do not make it possible to change the owner via a `public` function).
+The preventive measure here is obvious: use Solidity's explicit `constructor()`. 
+
+Also, restrict ownership assignment and transfer mechanics to authorized functions. Definitely do not use publicly accessible functions. 
+
+A great option would be [OpenZeppelin's Ownable](https://docs.openzeppelin.com/stellar-contracts/access/ownable).
