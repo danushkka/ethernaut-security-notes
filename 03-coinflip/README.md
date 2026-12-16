@@ -90,12 +90,13 @@ After `side` is calculated I call `flip()` via
 target.flip(side);
 ```
 
-I need to do it 10 times to satisfy the conditions of the challenge. After it's done, **Challenge solved.**
+I need to do it 10 times to satisfy the conditions of the challenge. After it's done, 
+### **Challenge solved.**
 
-My contract is deployed at [`0xb8ABB61D73F77A3E9487D63840Fbade2de7FEE01`](https://sepolia.etherscan.io/address/0xb8ABB61D73F77A3E9487D63840Fbade2de7FEE01).
+P.S. My contract is deployed at [`0xb8ABB61D73F77A3E9487D63840Fbade2de7FEE01`](https://sepolia.etherscan.io/address/0xb8ABB61D73F77A3E9487D63840Fbade2de7FEE01).
 
 ## Prevent.
-Since the fundamental issue here is the use of predictable blockchain data as a source of randomness, my recomendation would be:
+Since the fundamental issue here is the use of predictable blockchain data as a source of randomness, my recomendations would be:
 
 1. Do not use such sources of randomness as `block.number`, `blockhash`, and `block.timestamp` - they are publicly accessible and predictable.
 
