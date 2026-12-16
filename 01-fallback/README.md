@@ -97,8 +97,11 @@ Let's check the contract's balance:
 await getBalance(instance);
 ```
 
-**Return: `"0"` - all funds are gone. Challenge solved.**
+Return: `"0"` - all funds are gone
+
+### **Challenge solved.**
 
 ## 4. Prevent.
 This contract was deliberaltely rigged to be exploited in an obvious way, but still the best security measure here would be to get rid of the logic inside `receive()` or, even better, replace it with calling `contribute()`, preventing from both intentional and unintentional direct sending of ETH and keep the accounting consistent no matter which way funds were received.
+
 And it's also better to entirely replace the ownership changing behaviour (if it's not intentional) and keep it separate from contribution accounting at all.
