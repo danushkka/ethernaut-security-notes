@@ -2,6 +2,46 @@
 
 The goal of the challenge is to withdraw all funds from the contract.
 
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract Fallback {
+    mapping(address => uint256) public contributions;
+    address public owner;
+
+    constructor() {
+        owner = msg.sender;
+        contributions[msg.sender] = 1000 * (1 ether);
+    }
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "caller is not the owner");
+        _;
+    }
+
+    function contribute() public payable {
+        require(msg.value < 0.001 ether);
+        contributions[msg.sender] += msg.value;
+        if (contributions[msg.sender] > contributions[owner]) {
+            owner = msg.sender;
+        }
+    }
+
+    function getContribution() public view returns (uint256) {
+        return contributions[msg.sender];
+    }
+
+    function withdraw() public onlyOwner {
+        payable(owner).transfer(address(this).balance);
+    }
+
+    receive() external payable {
+        require(msg.value > 0 && contributions[msg.sender] > 0);
+        owner = msg.sender;
+    }
+}
+```
 ## 1. Understanding.
 This contract assumes that everyone can `contribute`, but only owner can `withdraw`. There are two ways to become the owner:
 1. One should send at least 1,000 ETH via `contribute`, which restricts the max amount of ETH to `0.001`. That makes it very expensive and long.
@@ -57,7 +97,7 @@ Let's check the contract's balance:
 await getBalance(instance);
 ```
 
-**Return: `"0"` - all funds are gone. Challenge passed.**
+**Return: `"0"` - all funds are gone. Challenge solved.**
 
 ## 4. Prevent.
 This contract was deliberaltely rigged to be exploited in an obvious way, but still the best security measure here would be to get rid of the logic inside `receive()` or, even better, replace it with calling `contribute()`, preventing from both intentional and unintentional direct sending of ETH and keep the accounting consistent no matter which way funds were received.
