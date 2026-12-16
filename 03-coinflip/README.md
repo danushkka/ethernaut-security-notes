@@ -95,8 +95,10 @@ I need to do it 10 times to satisfy the conditions of the challenge. After it's 
 My contract is deployed at [`0xb8ABB61D73F77A3E9487D63840Fbade2de7FEE01`](https://sepolia.etherscan.io/address/0xb8ABB61D73F77A3E9487D63840Fbade2de7FEE01).
 
 ## Prevent.
-First of all, one has to ensure that all sensitive variables are unavailable to read (especially private keys). They may be stored in an uncommitted `.env`.
+Since the fundamental issue here is the use of predictable blockchain data as a source of randomness, my recomendation would be:
 
-Secondly, sensitive math should not be done in the contract where everyone can read it. Especially, if it uses openly accessible public variables such as the mentioned `block.number` or `msg.sender`. It should happen separately and better using already audited and secured ways.
+1. Do not use such sources of randomness as `block.number`, `blockhash`, and `block.timestamp` - they are publicly accessible and predictable.
 
-Thirdly, speaking of audited and secured ways, to work with randomness in Solidity one should use [Chainlink VRF](https://docs.chain.link/vrf). There are other options (like using [keccak256](https://www.cyfrin.io/glossary/keccak256) or [VDF](https://tokenminds.co/blog/verifiable-delay-functions)), but they need some data to be passed into them (which is also managable with the right approach), so VRF is the go-to tool.
+2. Use proved-by-time cryptographically secure randomness mechanisms. The best solution in Solidity would be [Chainlink VRF](https://docs.chain.link/vrf), which provides random values with by cryptographic proofs that can be verified on-chain.
+
+So, the key principle is that randomness must be unpredictable to participants and must not be manipulable by whoever supplies it (like malicious oracles or insecure off-chain instruments).
