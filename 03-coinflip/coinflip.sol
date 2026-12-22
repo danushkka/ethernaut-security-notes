@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.9.0;
+pragma solidity ^0.8.30;
 
 interface ITarget {
     function flip(bool _guess) external returns (bool);
@@ -7,8 +7,7 @@ interface ITarget {
 
 contract AttackCoinFlip {
     ITarget target;
-    uint256 FACTOR =
-        57896044618658097711785492504343953926634992332820282019728792003956564819968;
+    uint256 FACTOR = 57896044618658097711785492504343953926634992332820282019728792003956564819968;
 
     constructor(address targetAddress) {
         target = ITarget(targetAddress);
