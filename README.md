@@ -13,3 +13,6 @@ When I found a theoretical way to break the contract I started acting: either us
 
 ### 4. Prevent.
 This is the part where I proposed my own solutions on how to make the given contract more secure and protect it from the outlined exposure.
+
+### 5. What I learned.
+An optional section where I wrote things and concepts of Solidity development that I learned from a challenge.
