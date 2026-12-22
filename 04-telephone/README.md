@@ -27,7 +27,7 @@ The contract intends to protect owner changing by requiring `tx.origin` and `msg
 ## Hypothesizing.
 However, it's obvious that one can just use a different address to change the owner with their own via a contract or simply via another wallet call.
 
-**The attack is simple: call `changeOwner()` with my wallet address as a parameter.**
+**The attack is simple: call `changeOwner()` with my wallet address as an argument.**
 
 ## Attack.
 **Step 0: Arrange**

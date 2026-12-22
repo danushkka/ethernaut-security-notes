@@ -43,7 +43,7 @@ The contract assumes that its `side` calculation is random enough and hard to pr
 ## 2. Hypothesizing.
 The "problem" here, as well as on every other public blockchain, is that everything happening in the contract is visible (even if stored in `storage` or maked `private`). Especially when openly accessible public variables are used, such as `block.number` or declared `FACTOR`.
 
-The approach here would be to use those public variables and try to pre-calculate the `side` and call `flip()` with it as a parameter. However, since calling `flip()` on the same block more than once is prohibited, the most convenient way would be plainly wait for around 30 seconds and call `flip()` again up to 10 times.
+The approach here would be to use those public variables and try to pre-calculate the `side` and call `flip()` with it as an argument. However, since calling `flip()` on the same block more than once is prohibited, the most convenient way would be plainly wait for around 30 seconds and call `flip()` again up to 10 times.
 
 **The steps would be:**
 1. Calculate the expected `side` using the same math;
