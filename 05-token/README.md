@@ -43,7 +43,7 @@ My formulas to understand it are:
 
 and
 
-**A + B = 0 + | (2^n - 1) - |A - B| |, if A + B > 2^n - 1**, where **n** is the number you measure uint in (e.g uint256 or uint8).
+**A + B = (2^n - 1) - |A - B|, if A + B > 2^n - 1**, where **n** is the number you measure uint in (e.g uint256 or uint8).
 
 Overall it means that one can use that mechanic to exploit the accounting.
 
