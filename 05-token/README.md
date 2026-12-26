@@ -26,7 +26,7 @@ contract Token {
 }
 ```
 
-## Understanding.
+## 1. Understanding.
 This one was a bit more difficult.
 
 The contract looks good overall: accurate checks that `_value` does not exceed `balance` of `msg.sender`, the rest of accounting is correct and accurate. However *-- the part that I missed when I was solving this --* we need to look at the version of Solidity: 0.6.0. 
@@ -47,7 +47,7 @@ and
 
 Overall it means that one can use that mechanic to exploit the accounting.
 
-## Hypothesizing.
+## 2. Hypothesizing.
 So, considering that underlowing subtraction always results in a positive number, the first requirement 
 ```solidity
 require(balances[msg.sender] - _value >= 0)
@@ -74,7 +74,7 @@ So I have to transfer to a second account.
 
 Call `transfer()` with a second account and my `balance + 1` (21 here) as arguments. I use `balance + 1` to ensure to get exaclty maximum amount possible of 2^256 - 1.
 
-## Attack.
+## 3. Attack.
 Since there is no restriction of `tx.origin != msg.sender` I will use developer command line implemented in Ethernaut.
 ```js
 await contract.transfer(mySecondWallet, 21);
@@ -89,14 +89,14 @@ There was a huge number, therefore
 
 ### **Challenge solved.**
 
-## Prevent.
+## 4. Prevent.
 Two options here:
 1. Either use a Solidity version >= 0.8.0 that implemented default under- and overflow checks, or
 2. Use `OpenZeppelin`'s `SafeMath` library that also prevents such Solidity accounting "features" from affecting your contract (and much other math stuff too!).
 
 But the best approach is the combination of both!
 
-## What I learned.
+## 5. What I learned.
 In this challenge I dived deeper into underflow and overflow mechanics:
 1. I learned how it works conceptually and mathematically,
 2. how Solidity version affects crucial parts of the code,

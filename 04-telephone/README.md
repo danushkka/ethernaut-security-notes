@@ -21,15 +21,15 @@ contract Telephone {
 }
 ```
 
-## Understanding.
+## 1. Understanding.
 The contract intends to protect owner changing by requiring `tx.origin` and `msg.sender` to be different. The purpose here probably is that the caller might change the owner with their own address and therefore it would be right to check if those are different.
 
-## Hypothesizing.
+## 2. Hypothesizing.
 However, it's obvious that one can just use a different address to change the owner with their own via a contract or simply via another wallet call.
 
 **The attack is simple: call `changeOwner()` with my wallet address as an argument.**
 
-## Attack.
+## 3. Attack.
 **Step 0: Arrange**
 
 Since I need to interact with another contract, I have to establish its interface:
@@ -63,7 +63,7 @@ After the transaction passed,
 
 P.S. My contract is deployed at [`0x27c429F16AB7CC80FB933d0AeBF9A5bD7F1AA73e`](https://sepolia.etherscan.io/address/0x27c429F16AB7CC80FB933d0AeBF9A5bD7F1AA73e).
 
-## Prevent.
+## 4. Prevent.
 The main problems here are:
 
 1. Very vulnerable ownership change: One shouldn't use publicly accessible functions for crucial state-changing behaviour. Instead, one can rely on heavily audited and widely used `onlyOwner` modifier, that protects anyone but the owner to call certain functions.
