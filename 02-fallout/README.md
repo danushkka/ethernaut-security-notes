@@ -44,7 +44,7 @@ contract Fallout {
 }
 ```
 
-## 1. Understanding.
+## 1. Understand.
 In terms of becoming the owner, this contract assumes that the owner is set in its "constructor" - `Fal1back()` function - and cannot be change afterwards. However, the contract relies on `solidity ^0.6.0` which doesn't support such a constructor declaration (e.g. `contract Ethernaut` -> `function Ethernaut()`) since `solidity 0.5.0`.
 
 ## 2. Hypothesize.

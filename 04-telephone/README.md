@@ -21,10 +21,10 @@ contract Telephone {
 }
 ```
 
-## 1. Understanding.
+## 1. Understand.
 The contract intends to protect owner changing by requiring `tx.origin` and `msg.sender` to be different. The purpose here probably is that the caller might change the owner with their own address and therefore it would be right to check if those are different.
 
-## 2. Hypothesizing.
+## 2. Hypothesize.
 However, it's obvious that one can just use a different address to change the owner with their own via a contract or simply via another wallet call.
 
 **The attack is simple: call `changeOwner()` with my wallet address as an argument.**

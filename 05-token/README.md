@@ -47,7 +47,7 @@ and
 
 Overall it means that one can use that mechanic to exploit the accounting.
 
-## 2. Hypothesizing.
+## 2. Hypothesize.
 So, considering that underlowing subtraction always results in a positive number, the first requirement 
 ```solidity
 require(balances[msg.sender] - _value >= 0)

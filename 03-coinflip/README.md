@@ -37,10 +37,10 @@ contract CoinFlip {
 }
 ```
 
-## 1. Understanding.
+## 1. Understand.
 The contract assumes that its `side` calculation is random enough and hard to predict. It uses some complicated hashing and calculation mechanics that are supposed to create that "randomness effect". Also, it ensures that it's impossible to call `flip()` on the same block more than once.
 
-## 2. Hypothesizing.
+## 2. Hypothesize.
 The "problem" here, as well as on every other public blockchain, is that everything happening in the contract is visible (even if stored in `storage` or maked `private`). Especially when openly accessible public variables are used, such as `block.number` or declared `FACTOR`.
 
 The approach here would be to use those public variables and try to pre-calculate the `side` and call `flip()` with it as an argument. However, since calling `flip()` on the same block more than once is prohibited, the most convenient way would be plainly wait for around 30 seconds and call `flip()` again up to 10 times.

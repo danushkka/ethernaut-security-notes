@@ -42,7 +42,7 @@ contract Fallback {
     }
 }
 ```
-## 1. Understanding.
+## 1. Understand.
 This contract assumes that everyone can `contribute`, but only owner can `withdraw`. There are two ways to become the owner:
 1. One should send at least 1,000 ETH via `contribute`, which restricts the max amount of ETH to `0.001`. That makes it very expensive and long.
 2. One can send ETH directly to the contract (since `receive()` is present), but should already have contributed something and send more than 0 ETH.
