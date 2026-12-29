@@ -35,7 +35,7 @@ contract Delegation {
 }
 ```
 
-## 1. Understanding.
+## 1. Understand.
 Here we have 2 contracts at one instance. Moreover, `Delegation` has no functions of its own - only constructor and `fallback()` method, that delegates all calls to `Delegate`. The latter one has only one function `pwn()` which just changes the owner to `msg.sender`.
 
 I tried to call it directly via `await contract.pwn()`, but I got an error, signalizing that I can only interact with `Delegation`. And that leads to a conclusion to use `delegatecall` mechanics.
@@ -81,7 +81,7 @@ I see my address, so
 ### **Challenge solved.**
 
 ## Prevent.
-This contract is rigged on purpose, so it's hard to recommend something specific. But it is not recommended to use `delegatecall` at all - it's risky, has very small number of purposes and it's just overall complicated. 
+This contract is rigged on purpose, so it's hard to recommend something specific. But it is not recommended to use `delegatecall` at all -- it's risky, has very small number of purposes and it's just overall complicated. 
 
 At least, do not use it for important mechanics, critical state changes, storage modifications etc.
 
