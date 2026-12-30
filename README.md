@@ -1,5 +1,5 @@
 # ethernaut-security-notes
-Notebook of cracking Ethernaut challenges with my understanding, hypothesizing, solutions and useful knowledge received.
+Notebook of cracking Ethernaut challenges with my understanding, hypothesizing, solutions, recommendations and useful knowledge received.
 
 ## To solve the challenges I followed the pattern:
 ### 1. Understand.
